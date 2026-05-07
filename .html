@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>FocusFlow | Frisch Productivity</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ <style>
+ body { font-family: 'Inter', sans-serif; background-color: #0B0E14; color: #F8FAFC; }
+ h1, h2, h3, .font-display { font-family: 'Urbanist', sans-serif; }
+ .glass { background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+ .accent-gradient { background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%); }
+ .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+ .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+ .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+ 
+ @keyframes pulse-slow {
+ 0%, 100% { opacity: 0.4; }
+ 50% { opacity: 0.7; }
+ }
+ .ai-pulse { animation: pulse-slow 3s infinite ease-in-out; }
+ </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+
+ <!-- Sidebar Navigation -->
+ <nav class="w-full md:w-20 lg:w-64 glass border-r border-slate-800 flex flex-col p-4 z-20">
+ <div class="flex items-center gap-3 px-2 mb-10">
+ <div class="w-10 h-10 accent-gradient rounded-xl flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+ <i class="fa-solid fa-bolt-lightning text-xl"></i>
+ </div>
+ <span class="font-display font-bold text-2xl tracking-tight hidden lg:block">FocusFlow</span>
+ </div>
+
+ <div class="flex flex-row md:flex-col gap-2 flex-grow">
+ <button onclick="switchTab('dashboard')" class="nav-item active flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-slate-800/50 text-slate-400 hover:text-white group">
+ <i class="fa-solid fa-house text-xl group-[.active]:text-purple-400"></i>
+ <span class="font-medium hidden lg:block">Dashboard</span>
+ </button>
+ <button onclick="switchTab('schedule')" class="nav-item flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-slate-800/50 text-slate-400 hover:text-white group">
+ <i class="fa-solid fa-calendar-day text-xl group-[.active]:text-purple-400"></i>
+ <span class="font-medium hidden lg:block">Weekly Schedule</span>
+ </button>
+ <button onclick="switchTab('ai-coach')" class="nav-item flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-slate-800/50 text-slate-400 hover:text-white group">
+ <i class="fa-solid fa-robot text-xl group-[.active]:text-purple-400"></i>
+ <span class="font-medium hidden lg:block">AI Coach</span>
+ </button>
+ </div>
+
+ <div class="mt-auto pt-6 border-t border-slate-800 hidden lg:block">
+ <div class="bg-slate-800/50 p-4 rounded-2xl">
+ <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Frisch Canvas Sync</p>
+ <div class="flex items-center gap-2 text-sm text-green-400">
+ <span class="w-2 h-2 rounded-full bg-green-400"></span>
+ Updated Just Now
+ </div>
+ </div>
+ </div>
+ </nav>
+
+ <!-- Main Content Area -->
+ <main class="flex-grow relative overflow-y-auto custom-scrollbar h-screen p-4 md:p-8 lg:p-12">
+ 
+ <!-- Dashboard Tab -->
+ <section id="dashboard" class="tab-content">
+ <header class="mb-8">
+ <h2 class="text-4xl font-display font-bold mb-2">Shalom, Frisch Student</h2>
+ <p class="text-slate-400">You have <span class="text-white font-semibold">6 real tasks</span> pulled from your Canvas.</p>
+ </header>
+
+ <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+ <!-- Priority Card -->
+ <div class="lg:col-span-2 glass p-6 rounded-3xl relative overflow-hidden group">
+ <div class="absolute -right-10 -top-10 w-40 h-40 accent-gradient opacity-10 blur-3xl group-hover:opacity-20 transition-opacity"></div>
+ <div class="flex justify-between items-center mb-6">
+ <h3 class="text-xl font-bold">Priority Focus</h3>
+ <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold uppercase tracking-wider">High Urgency</span>
+ </div>
+ <div class="flex flex-col md:flex-row gap-6 items-center">
+ <div class="w-full md:w-2/3">
+ <h4 class="text-2xl font-bold mb-2">Talmud Test #5</h4>
+ <p class="text-slate-400 mb-6 text-sm">Review Handout #35 and Exit Ticket. You need to master the Mishna section before tomorrow's test.</p>
+ <button onclick="startFocusMode('Talmud Test Prep')" class="accent-gradient px-8 py-3 rounded-2xl font-bold shadow-lg shadow-purple-500/30 hover:scale-105 transition-transform">
+ Start Talmud Prep (25m)
+ </button>
+ </div>
+ <div class="hidden md:block w-1/3 text-center">
+ <div class="text-5xl font-bold text-purple-400 mb-2">10</div>
+ <p class="text-xs text-slate-500 uppercase tracking-tighter">Points Weight</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- AI Quick Advice -->
+ <div class="glass p-6 rounded-3xl border-purple-500/20">
+ <div class="flex items-center gap-3 mb-4">
+ <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+ <i class="fa-solid fa-sparkles"></i>
+ </div>
+ <h3 class="text-lg font-bold">Coach Tip</h3>
+ </div>
+ <p id="dashboard-coach-text" class="text-sm text-slate-300 leading-relaxed mb-4 italic">"For your Talmud test, try explaining the Sugya out loud to a friend. If you can explain it simply, you know it!"</p>
+ <button onclick="switchTab('ai-coach')" class="w-full py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium hover:bg-slate-700 transition-colors">Ask for Study Help</button>
+ </div>
+
+ <!-- Canvas Task List -->
+ <div class="lg:col-span-3">
+ <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+ <i class="fa-solid fa-list-check text-purple-500"></i>
+ Current Canvas Work
+ </h3>
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="task-list">
+ <!-- Tasks from Canvas Screenshot will be injected here -->
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Schedule Tab -->
+ <section id="schedule" class="tab-content hidden">
+ <header class="mb-8">
+ <h2 class="text-4xl font-display font-bold mb-2">Weekly Time-Block</h2>
+ <p class="text-slate-400">Based on your Canvas deadlines. FocusFlow automatically scheduled your week.</p>
+ </header>
+ 
+ <div class="grid grid-cols-1 md:grid-cols-7 gap-4">
+ <!-- Sunday (Prep) -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800">SUN</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-slate-600">
+ <p class="text-[10px] font-bold opacity-50">7:00 PM</p>
+ <p class="text-xs font-semibold">Weekly Planning</p>
+ </div>
+ </div>
+ <!-- Monday (Test Day) -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800">MON</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-red-500 bg-red-500/5">
+ <p class="text-[10px] font-bold text-red-400">4:30 PM</p>
+ <p class="text-xs font-semibold">TALMUD TEST #5</p>
+ <p class="text-[10px] text-slate-400">Final Review</p>
+ </div>
+ </div>
+ <!-- Tuesday -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-purple-400 pb-2 border-b border-purple-500/30">TUE</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-purple-500 bg-purple-500/5">
+ <p class="text-[10px] font-bold text-purple-400">4:30 PM</p>
+ <p class="text-xs font-semibold">Kristallnacht Paper</p>
+ <p class="text-[10px] text-slate-400">History Classwork</p>
+ </div>
+ </div>
+ <!-- Wednesday -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800">WED</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-blue-500 bg-blue-500/5">
+ <p class="text-[10px] font-bold text-blue-400">5:00 PM</p>
+ <p class="text-xs font-semibold">Math Add/Sub Packet</p>
+ </div>
+ </div>
+ <!-- Thursday -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800">THU</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-green-500 bg-green-500/5">
+ <p class="text-[10px] font-bold text-green-400">4:00 PM</p>
+ <p class="text-xs font-semibold">Science Unit 4 p.27</p>
+ </div>
+ <div class="glass p-3 rounded-xl border-l-4 border-amber-500 bg-amber-500/5">
+ <p class="text-[10px] font-bold text-amber-400">7:00 PM</p>
+ <p class="text-xs font-semibold">Frisch Video Note</p>
+ </div>
+ </div>
+ <!-- Friday -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800">FRI</h3>
+ <div class="glass p-3 rounded-xl border-l-4 border-slate-400">
+ <p class="text-[10px] font-bold text-slate-400">Morning</p>
+ <p class="text-xs font-semibold">Nature Quiz Review</p>
+ </div>
+ </div>
+ <!-- Saturday -->
+ <div class="flex flex-col gap-3">
+ <h3 class="font-bold text-center text-slate-500 pb-2 border-b border-slate-800 text-xs">SHABBAT</h3>
+ <div class="p-3 rounded-xl border border-dashed border-slate-800 text-center">
+ <p class="text-[10px] text-slate-600">Day of Rest</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- AI Coach Tab -->
+ <section id="ai-coach" class="tab-content hidden h-full flex flex-col">
+ <header class="mb-4">
+ <h2 class="text-3xl font-display font-bold mb-1">AI Coach</h2>
+ <p class="text-slate-400 text-sm">Need help with Talmud, History, or Science? Ask here.</p>
+ </header>
+ 
+ <div class="flex-grow glass rounded-3xl flex flex-col overflow-hidden mb-4">
+ <div id="chat-container" class="flex-grow overflow-y-auto p-6 flex flex-col gap-4 custom-scrollbar">
+ <div class="bg-slate-800/80 p-4 rounded-2xl rounded-tl-none self-start max-w-[80%] border border-slate-700">
+ <p class="text-sm leading-relaxed text-slate-200">Hey! I noticed you have the Talmud Test #5 coming up on Monday and that History Kristallnacht assignment due Tuesday. Which one should we plan out first?</p>
+ </div>
+ </div>
+ 
+ <div class="p-4 bg-slate-900/50 border-t border-slate-800">
+ <div class="relative">
+ <input type="text" id="ai-input" placeholder="How do I study for Talmud?" 
+ class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-6 py-4 pr-16 focus:outline-none focus:border-purple-500 transition-colors">
+ <button onclick="sendMessage()" class="absolute right-2 top-2 bottom-2 w-12 accent-gradient rounded-xl flex items-center justify-center text-white shadow-lg">
+ <i class="fa-solid fa-paper-plane"></i>
+ </button>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ </main>
+
+ <!-- Focus Mode Overlay -->
+ <div id="focus-overlay" class="fixed inset-0 bg-slate-950 z-[100] hidden flex-col items-center justify-center p-6 text-center">
+ <button onclick="stopFocusMode()" class="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors">
+ <i class="fa-solid fa-xmark text-3xl"></i>
+ </button>
+ <div class="mb-12">
+ <p class="text-purple-400 font-bold uppercase tracking-[0.3em] mb-4">Focus Mode Active</p>
+ <h2 id="focus-task-name" class="text-5xl font-display font-bold mb-4">Talmud Study</h2>
+ </div>
+ <div class="text-[120px] font-display font-bold tabular-nums mb-12" id="timer-display">25:00</div>
+ <div class="flex gap-4">
+ <button onclick="toggleTimer()" id="timer-btn" class="px-10 py-4 rounded-2xl bg-white text-black font-bold hover:scale-105 transition-transform">Pause Timer</button>
+ <button onclick="stopFocusMode()" class="px-10 py-4 rounded-2xl bg-slate-800 text-white font-bold hover:bg-slate-700 transition-colors">Finish Session</button>
+ </div>
+ </div>
+
+ <script>
+ const apiKey = "";
+ const systemPrompt = `You are the FocusFlow AI Coach for a student at The Frisch School. 
+ Current Context:
+ - Talmud Test #5 (Review Handout #35, Exit Ticket)
+ - History: Kristallnacht assignment (Due Tuesday)
+ - Math: Add/Sub Packet (Due Wednesday)
+ - Science: Unit 4 p.27 (Due Thursday)
+ - ELE10ENT: Video Note for Mr. McGahren (Due Thursday)
+ Help the student break these down. Focus on specific study techniques like active recall for Talmud or outlining for History.`;
+
+ let currentTab = 'dashboard';
+ 
+ // Data from Canvas Screenshot
+ const tasks = [
+ { id: 1, title: 'Talmud Test #5', subject: 'Talmud', due: 'Monday', info: 'Handout #35 - Exit Ticket', urgency: 'High' },
+ { id: 2, title: 'Kristallnacht Assignment', subject: 'History', due: 'Tuesday', info: 'In Class Assignment', urgency: 'High' },
+ { id: 3, title: 'Math Problem Set', subject: 'Math', due: 'Wednesday', info: 'Add/Sub Packet', urgency: 'Medium' },
+ { id: 4, title: 'Science p. 27', subject: 'Science', due: 'Thursday', info: 'Unit 4 p. 27', urgency: 'Medium' },
+ { id: 5, title: 'History Review Sheet', subject: 'History', due: 'Thursday', info: 'May 7 2026 Review', urgency: 'Medium' },
+ { id: 6, title: 'Nature Quiz 1', subject: 'Hebrew', due: 'Friday', info: 'Quiz Prep', urgency: 'Low' }
+ ];
+
+ window.onload = () => {
+ renderTasks();
+ updateTabStyles();
+ };
+
+ function switchTab(tabId) {
+ document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+ document.getElementById(tabId).classList.remove('hidden');
+ currentTab = tabId;
+ updateTabStyles();
+ }
+
+ function updateTabStyles() {
+ document.querySelectorAll('.nav-item').forEach(item => {
+ const itemTab = item.getAttribute('onclick').match(/'([^']+)'/)[1];
+ if (itemTab === currentTab) {
+ item.classList.add('active', 'bg-slate-800', 'text-white');
+ item.classList.remove('text-slate-400');
+ } else {
+ item.classList.remove('active', 'bg-slate-800', 'text-white');
+ item.classList.add('text-slate-400');
+ }
+ });
+ }
+
+ function renderTasks() {
+ const list = document.getElementById('task-list');
+ list.innerHTML = '';
+ tasks.forEach(task => {
+ const urgencyColor = task.urgency === 'High' ? 'text-red-400' : task.urgency === 'Medium' ? 'text-orange-400' : 'text-blue-400';
+ const card = document.createElement('div');
+ card.className = 'glass p-5 rounded-2xl hover:border-purple-500/50 transition-all cursor-pointer group flex flex-col justify-between';
+ card.innerHTML = `
+ <div>
+ <div class="flex justify-between items-start mb-4">
+ <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center group-hover:bg-purple-500/20 group-hover:text-purple-400 transition-colors">
+ <i class="fa-solid fa-graduation-cap"></i>
+ </div>
+ <span class="text-[10px] font-bold uppercase tracking-widest ${urgencyColor}">${task.urgency}</span>
+ </div>
+ <h4 class="font-bold mb-1 truncate">${task.title}</h4>
+ <p class="text-[10px] text-slate-500 mb-2">${task.info}</p>
+ </div>
+ <div class="flex justify-between items-center mt-4">
+ <span class="text-xs text-slate-400">Due ${task.due}</span>
+ <button onclick="startFocusMode('${task.title}')" class="p-2 rounded-lg bg-slate-800 hover:bg-purple-600 transition-colors">
+ <i class="fa-solid fa-play text-[10px]"></i>
+ </button>
+ </div>
+ `;
+ list.appendChild(card);
+ });
+ }
+
+ // Timer Logic
+ let timerInterval;
+ let timeLeft = 25 * 60;
+ let isRunning = false;
+
+ function startFocusMode(name) {
+ document.getElementById('focus-task-name').innerText = name;
+ document.getElementById('focus-overlay').classList.remove('hidden');
+ document.getElementById('focus-overlay').classList.add('flex');
+ resetTimer();
+ toggleTimer();
+ }
+
+ function stopFocusMode() {
+ document.getElementById('focus-overlay').classList.add('hidden');
+ document.getElementById('focus-overlay').classList.remove('flex');
+ clearInterval(timerInterval);
+ isRunning = false;
+ }
+
+ function toggleTimer() {
+ const btn = document.getElementById('timer-btn');
+ if (isRunning) {
+ clearInterval(timerInterval);
+ btn.innerText = 'Resume Timer';
+ btn.classList.remove('bg-white', 'text-black');
+ btn.classList.add('bg-purple-600', 'text-white');
+ } else {
+ isRunning = true;
+ btn.innerText = 'Pause Timer';
+ btn.classList.add('bg-white', 'text-black');
+ btn.classList.remove('bg-purple-600', 'text-white');
+ timerInterval = setInterval(() => {
+ timeLeft--;
+ updateTimerDisplay();
+ if (timeLeft <= 0) {
+ clearInterval(timerInterval);
+ stopFocusMode();
+ }
+ }, 1000);
+ }
+ }
+
+ function resetTimer() {
+ timeLeft = 25 * 60;
+ updateTimerDisplay();
+ }
+
+ function updateTimerDisplay() {
+ const mins = Math.floor(timeLeft / 60);
+ const secs = timeLeft % 60;
+ document.getElementById('timer-display').innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+ }
+
+ async function sendMessage() {
+ const input = document.getElementById('ai-input');
+ const container = document.getElementById('chat-container');
+ const text = input.value.trim();
+ if (!text) return;
+
+ const userMsg = document.createElement('div');
+ userMsg.className = 'bg-purple-600 p-4 rounded-2xl rounded-tr-none self-end max-w-[80%] shadow-lg';
+ userMsg.innerHTML = `<p class="text-sm text-white">${text}</p>`;
+ container.appendChild(userMsg);
+ input.value = '';
+ container.scrollTop = container.scrollHeight;
+
+ const loading = document.createElement('div');
+ loading.className = 'bg-slate-800/80 p-4 rounded-2xl rounded-tl-none self-start max-w-[80%] border border-slate-700 ai-pulse';
+ loading.innerHTML = `<p class="text-sm text-slate-400 italic">Thinking...</p>`;
+ container.appendChild(loading);
+
+ try {
+ const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({
+ contents: [{ parts: [{ text: text }] }],
+ systemInstruction: { parts: [{ text: systemPrompt }] }
+ })
+ });
+ const data = await response.json();
+ const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Let's focus on that Talmud test first!";
+ container.removeChild(loading);
+ const aiMsg = document.createElement('div');
+ aiMsg.className = 'bg-slate-800/80 p-4 rounded-2xl rounded-tl-none self-start max-w-[80%] border border-slate-700';
+ aiMsg.innerHTML = `<p class="text-sm text-slate-200">${aiText}</p>`;
+ container.appendChild(aiMsg);
+ container.scrollTop = container.scrollHeight;
+ } catch (e) {
+ container.removeChild(loading);
+ }
+ }
+ </script>
+</body>
+</html>
